@@ -7,6 +7,9 @@ def validate_recipe():
     assert 1 <= len(text) <= 1000, len(text)
     for marker in ("454 g", "flour", "butter", "sugar", "eggs", "bananas", "Variations:", "Tips:", "C/"):
         assert marker in text, marker
+    assert "1 lb (454 g) each" in text, "equal-weight rule"
+    assert "170C/340F" in text, "bake temperature"
+    assert "55-60 min" in text, "bake time"
     return text
 
 def main():
